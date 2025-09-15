@@ -1,0 +1,213 @@
+<%- include("../shared/header"); %>
+
+  <div class="container">
+    <div class="page-inner">
+      <div class="page-header">
+        <h3 class="fw-bold mb-3">Add Library Tables</h3>
+        <ul class="breadcrumbs mb-3">
+          <li class="nav-home">
+            <a href="/admin/dashboard">
+              <i class="icon-home"></i>
+            </a>
+          </li>
+          <li class="separator">
+            <i class="icon-arrow-right"></i>
+          </li>
+          <li class="nav-item">
+            <a>Tables</a>
+          </li>
+          <li class="separator">
+            <i class="icon-arrow-right"></i>
+          </li>
+          <li class="nav-item">
+            <a href="/admin/add-library">add-library</a>
+          </li>
+        </ul>
+      </div>
+      <div class="row">
+
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">
+              <div class="d-flex align-items-center">
+                <h4 class="card-title">Add Row</h4>
+                <!-- <button
+                  class="btn btn-primary btn-round ms-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#addRowModal"
+                >
+                  <i class="fa fa-plus"></i>
+                  Add Row
+                </button> -->
+              </div>
+            </div>
+            <div class="card-body">
+              <!-- Modal -->
+              <div class="modal fade" id="addRowModal" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header border-0">
+                      <h5 class="modal-title">
+                        <span class="fw-mediumbold"> New</span>
+                        <span class="fw-light"> Row </span>
+                      </h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">
+                      <p class="small">
+                        Create a new row using this form, make sure you
+                        fill them all
+                      </p>
+                      <form>
+                        <div class="row">
+                          <div class="col-sm-12">
+                            <div class="form-group form-group-default">
+                              <label>Name</label>
+                              <input id="addName" type="text" class="form-control" placeholder="fill name" />
+                            </div>
+                          </div>
+                          <div class="col-md-6 pe-0">
+                            <div class="form-group form-group-default">
+                              <label>Position</label>
+                              <input id="addPosition" type="text" class="form-control" placeholder="fill position" />
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="form-group form-group-default">
+                              <label>Office</label>
+                              <input id="addOffice" type="text" class="form-control" placeholder="fill office" />
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                    <div class="modal-footer border-0">
+                      <button type="button" id="addRowButton" class="btn btn-primary">
+                        Add
+                      </button>
+                      <button type="button" class="btn btn-danger" data-dismiss="modal">
+                        Close
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table style="width: 100%; height: 0px;" id="add-row" class="display table table-striped table-hover">
+                  <thead>
+                    <tr>
+                      <th>Sr. No</th>
+                      <th>Library Id</th>
+                      <th>Organisation Name</th>
+                      <th>Organisation Logo</th>
+                      <th>Address Line 1</th>
+                      <th>Address Line 2</th>
+                      <th>City</th>
+                      <th>State</th>
+                      <th>Mobile Number</th>
+                      <th>Owner Mobile Number</th>
+                      <th>Email</th>
+                      <th>Website</th>
+                      <th>Tax Number</th>
+                      <th>Country</th>
+                      <th>Currency</th>
+                      <th>Terms & Conditions</th>
+                      <th>Send Message</th>
+                      <th>Date</th>
+                      <th style="width: 10%">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% library.forEach(function(item,index){ %>
+                      <tr>
+                        <td>
+                          <%=index + 1%>
+                        </td>
+                        <td>
+                          <%=item.library_id||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.organisation_name||"NA"%>
+                        </td>
+                        <td>
+                          <div class="image_scroll" >
+                            <img src='<%=item.organisation_logo%>' alt="image" class="banner-img"
+                            onerror="this.src='/public/img/no-image.jpg'; this.alt='image';">
+                          </div>
+                        </td>
+                        <td>
+                          <%=item.address_line_1||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.address_line_2||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.city||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.state||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.mobile_no||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.owner_mobile_no||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.email||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.website ||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.tax_no ||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.country||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.currency||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.terms_conditions||"NA"%>
+                        </td>
+                        <td>
+                          <%=item.send_msg||"NA"%>
+                        </td>
+                        <td>
+                          <%=new Date(item.createdAt).toISOString().split('T')[0]%>
+                        </td>
+                        <td>
+                          <div class="form-button-action">
+                            <!-- <button type="button" data-bs-toggle="tooltip" title="View"
+                                class="btn btn-link btn-info btn-lg" data-original-title="View Details">
+                                <i class="fa fa-eye"></i>
+                            </button> -->
+                            <button type="button" data-bs-toggle="tooltip" title="Edit"
+                                class="btn btn-link btn-primary btn-lg" data-original-title="Edit Task">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button type="button" class="btn btn-link btn-danger btn-lg" onclick="confirmDelete('<%= item.id %>')">
+                              <i class="fa fa-trash-alt"></i> <!-- Better trash icon -->
+                          </button>
+                          
+                        </div>
+                        
+                        </td>
+                      </tr>
+                      <% }); %>
+                  </tbody>
+                </table>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <%-include("../shared/footer"); %>
+  

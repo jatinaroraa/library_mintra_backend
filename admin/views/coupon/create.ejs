@@ -1,0 +1,118 @@
+<%- include("../shared/header"); %>
+
+<div class="container">
+  <div class="page-inner">
+    <div class="page-header">
+      <h3 class="fw-bold mb-3">Quiz Management</h3>
+      <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+          <a href="/admin/dashboard">
+            <i class="icon-home"></i>
+          </a>
+        </li>
+        <li class="separator">
+          <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+          <a>Quizzes</a>
+        </li>
+        <li class="separator">
+          <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+          <a href="/admin/quiz">Create Quiz</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+        <h4 class="card-title mb-0">Create Quiz</h4>
+        <a href="/admin/quiz" class="btn btn-light btn-sm">
+          <i class="fa fa-arrow-left"></i> Back
+        </a>
+      </div>
+      
+      <div class="card-body">
+        <form action="/admin/quiz/create" method="POST">
+          <div class="row">
+            
+            <!-- Question -->
+            <div class="col-12 mb-3">
+              <label for="question">Question</label>
+              <input required name="question" type="text" class="form-control" id="question" placeholder="Enter the question">
+            </div>
+      
+            <!-- Options -->
+            <div class="col-md-6 mb-3">
+              <label for="option1">Option 1</label>
+              <input required name="options[]" type="text" class="form-control option-input" id="option1" placeholder="Enter option 1">
+            </div>
+      
+            <div class="col-md-6 mb-3">
+              <label for="option2">Option 2</label>
+              <input required name="options[]" type="text" class="form-control option-input" id="option2" placeholder="Enter option 2">
+            </div>
+      
+            <div class="col-md-6 mb-3">
+              <label for="option3">Option 3</label>
+              <input required name="options[]" type="text" class="form-control option-input" id="option3" placeholder="Enter option 3">
+            </div>
+      
+            <div class="col-md-6 mb-3">
+              <label for="option4">Option 4</label>
+              <input required name="options[]" type="text" class="form-control option-input" id="option4" placeholder="Enter option 4">
+            </div>
+      
+            <!-- Correct Answer Selection -->
+            <div class="col-12 mb-3">
+              <label for="answer">Correct Answer</label>
+              <select required name="answer" class="form-control" id="answer">
+                <option value="" disabled selected>Select the correct answer</option>
+              </select>
+            </div>
+      
+            <!-- Submit Button -->
+            <div class="col-12 text-center">
+              <button type="submit" class="btn btn-success px-4">
+                <i class="fa fa-plus"></i> Create Quiz
+              </button>
+            </div>
+      
+          </div>
+        </form>
+      </div>
+      
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const optionInputs = document.querySelectorAll(".option-input");
+          const answerDropdown = document.getElementById("answer");
+      
+          function updateAnswerDropdown() {
+            answerDropdown.innerHTML = '<option value="" disabled selected>Select the correct answer</option>';
+            optionInputs.forEach((input, index) => {
+              if (input.value.trim() !== "") {
+                const optionElement = document.createElement("option");
+                optionElement.value = index;
+                optionElement.textContent = input.value;
+                answerDropdown.appendChild(optionElement);
+              }
+            });
+          }
+      
+          // Update dropdown when input changes
+          optionInputs.forEach(input => {
+            input.addEventListener("input", updateAnswerDropdown);
+          });
+      
+          // Initialize dropdown values
+          updateAnswerDropdown();
+        });
+      </script>
+      
+    </div>
+
+  </div>
+</div>
+
+<%- include("../shared/footer"); %>

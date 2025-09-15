@@ -1,0 +1,29 @@
+<%
+if(typeof message !== 'undefined' && message){
+    %>
+    <script>
+        let type='<%=message.type%>';
+        let title='<%=message.title%>';
+        let heading='<%=message.heading%>';
+        let toastrProp={
+            timeOut: 3000,
+            progressBar: true,
+            closeButton: true};
+        if (type=='success') {
+            toastr.success(title, heading, toastrProp);
+        }
+        
+        if (type=='error') {
+            toastr.error(title, heading, toastrProp);
+        }
+        if (type=='info') {
+            toastr.info(title, heading, toastrProp);
+        }
+        if (type=='warning') {
+            toastr.warning(title, heading, toastrProp);
+        }
+  
+    </script>
+    <%
+}
+%>

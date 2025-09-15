@@ -1,0 +1,44 @@
+/* Modal styles */
+#myModal {
+  display: none;
+  position: absolute;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ddd;
+}
+
+/* Close button styles */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 30px;
+  font-weight: bold;
+  color: red;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.close:hover {
+  color: #bbb;
+}
+
+/* QR Code image styling */
+.banner-img {
+  cursor: pointer;
+  max-width: 10%; /* Reduce the width to make the image smaller */
+  max-height: 10%; /* Reduce the height proportionally */
+  margin: 0 auto;
+  display: block;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}

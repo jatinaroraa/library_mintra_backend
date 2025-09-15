@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Mitra - Coming Soon</title>
+  <link rel="stylesheet" href="public/styles.css">
+ <!-- Meta Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1313302486661040');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1313302486661040&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+  <div class="landing-page">
+    <!-- Logo Section -->
+    <div class="logo-container">
+      <img src="public/logo/lm-logo.jpeg" alt="Library Mitra Logo">
+    </div>
+
+    <!-- Header Section -->
+    <header>
+      <h1>Library Mitra</h1>
+      <p>Your one-stop solution for library management.</p>
+    </header>
+
+    <!-- Coming Soon Section -->
+    <section class="coming-soon">
+      <h2>We're Launching Soon!</h2>
+      <p>Our platform is under construction, but we’re excited to launch soon. Stay in touch!</p>
+    </section>
+
+    <!-- Enquiry Form Section -->
+    <section class="enquiry">
+      <h2>Contact Us</h2>
+      <p>Have any questions or want to know more? Fill out the form below, and we’ll get back to you!</p>
+      <form id="numberForm" class="enquiry-form" action="/api/v1/inquiry/create-form" method="post">
+        <label class="left-align-label" for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+    
+        <label class="left-align-label" for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your Email" required>
+    
+        <label class="left-align-label" for="number">Number</label>
+        <input type="number" id="number" name="number" placeholder="Enter up to 10 digits" required
+          oninput="validateInput(this)">
+    
+        <label class="left-align-label" for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Your Message" rows="4" required></textarea>
+    
+        <span id="error-message" style="color: red;"></span>
+        <br><br>
+        <button type="submit">Submit</button>
+      </form>
+      <div id="success-message" style="color: green; font-weight: bold; margin-top: 20px;"></div>
+    </section>
+    
+
+    <!-- Footer Section -->
+    <footer>
+      <p>© 2024 Library Mitra. All rights reserved.</p>
+      <p><a href="mailto:support@librarymitra.com">support@librarymitra.com</a></p>
+    </footer>
+  </div>
+  <script>
+    const numberInput = document.getElementById("number");
+    const errorMessage = document.getElementById("error-message");
+    const successMessage = document.getElementById("success-message");
+
+    // Function to validate and restrict input to 10 digits
+    function validateInput(input) {
+      const maxDigits = 10;
+
+      // If input exceeds 10 digits, truncate it
+      if (input.value.length > maxDigits) {
+        input.value = input.value.slice(0, maxDigits);
+      }
+    }
+
+    // Handle form submission
+    document.getElementById("digitForm").addEventListener("submit", (e) => {
+      e.preventDefault(); // Prevent default form submission for demo
+
+      if (numberInput.value.length !== 10) {
+        errorMessage.textContent = "Please enter exactly 10 digits.";
+        successMessage.textContent = ""; // Clear success message
+      } else {
+        errorMessage.textContent = ""; // Clear error message
+        successMessage.textContent = "Form submitted successfully! Thank you.";
+        numberInput.value = ""; // Optional: clear the input field
+      }
+    });
+  </script>
+</body>
+
+</html>

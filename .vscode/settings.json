@@ -1,0 +1,6 @@
+{
+    "liveServer.settings.port": 5501,
+    "postman.settings.dotenv-detection-notification-visibility": false,
+    "prisma-smart-formatter.typescriptreact.defaultFormatter": "vscode.typescript-language-features",
+    "prisma-smart-formatter.prisma.defaultFormatter": "Prisma.prisma"
+}

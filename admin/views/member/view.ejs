@@ -1,0 +1,225 @@
+<%- include("../shared/header"); %>
+
+<div class="container">
+  <div class="page-inner">
+    <div class="page-header">
+      <h3 class="fw-bold mb-3">Member Tables</h3>
+      <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+          <a href="/admin/dashboard">
+            <i class="icon-home"></i>
+          </a>
+        </li>
+        <li class="separator">
+          <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+          <a>Tables</a>
+        </li>
+        <li class="separator">
+          <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+          <a href="/admin/member">Member</a>
+        </li>
+      </ul>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Member Details</h4>
+          </div>
+          <div class="card-body">
+            
+            <!-- Form to display selected member details -->
+         <!-- Member Details Form -->
+         <form id="memberForm">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Member ID</label>
+                <input type="text" value="<%= member.member_id %>" class="form-control" readonly>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" value="<%= member.name %>" class="form-control" readonly>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Library ID</label>
+                <input type="text" value="<%= member.library_id %>" class="form-control" readonly>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Shift</label>
+                <input type="text" value="<%= member.shift %>" class="form-control" readonly>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Seat No</label>
+                <input type="text" value="<%= member.seat_no %>" class="form-control" readonly>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Gender</label>
+                <input type="text" value="<%= member.gender %>" class="form-control" readonly>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" value="<%= member.mobile_number %>" class="form-control" readonly>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Address</label>
+                <input type="text" value="<%= member.address %>" class="form-control" readonly>
+              </div>
+            </div>
+          </div>
+
+          <% if (member.other_details.length > 0) { %>
+            <% let other = member.other_details[0]; %>
+            <div class="row">
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="text" value="<%= other.email %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Date of Birth</label>
+                  <input type="text" value="<%= other.dob %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Father's Name</label>
+                  <input type="text" value="<%= other.father_name %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Institute</label>
+                  <input type="text" value="<%= other.institute %>" class="form-control" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Course</label>
+                  <input type="text" value="<%= other.course %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Home Phone</label>
+                  <input type="text" value="<%= other.home_phone_no %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Marriage Anniversary</label>
+                  <input type="text" value="<%= other.marriage_anniversary %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Unique ID</label>
+                  <input type="text" value="<%= other.unique_id %>" class="form-control" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Time From</label>
+                  <input type="text" value="<%= other.time_from %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Time To</label>
+                  <input type="text" value="<%= other.time_to %>" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Remarks</label>
+                  <textarea class="form-control" readonly><%= other.remark %></textarea>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+        </form>
+            <div class="card-header">
+              <h4 class="card-title">Payment Details</h4>
+            </div>
+            <!-- Table for listing member payments -->
+            <div class="table-responsive">
+              <table id="payment-table" class="display table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Sr. No</th>
+                    <th>Plan</th>
+                    <th>Shift</th>
+                    <th>Plan Amount</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Payment Method</th>
+                    <th>Paid Amount</th>
+                    <th>Discount</th>
+                    <th>Final Amount</th>
+                    <th>Bill Date</th>
+                    <th>Due Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% member.payment.forEach(function(item, index) { %>
+                  <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= item.plan %></td>
+                    <td><%= item.shift %></td>
+                    <td><%= item.plan_amount %></td>
+                    <td><%= item.start_date %></td>
+                    <td><%= item.end_date%></td>
+                    <td><%= item.method || "N/A" %></td>
+                    <td><%= item.paid_amount %></td>
+                    <td><%= item.discount %> (<%= item.discount_type %>)</td>
+                    <td><%= (parseFloat(item.paid_amount) || 0) + 
+                      (parseFloat(item.discount) || 0) + 
+                      (parseFloat(item.paid_amount) || 0) %></td>
+                    <td><%= item.bill_date %></td>
+                    <td><%= (parseFloat(item.due_amount)||0) -
+                      (parseFloat(item.paid_amount)||0) %></td> 
+                  </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div> <!-- End table-responsive -->
+
+          </div> <!-- End card-body -->
+        </div> <!-- End card -->
+      </div> <!-- End col-md-12 -->
+    </div> <!-- End row -->
+  </div> <!-- End page-inner -->
+</div> <!-- End container -->
+
+  <%-include("../shared/footer"); %>
+  

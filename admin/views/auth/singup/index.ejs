@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Sing Up - Liberey Mitra Admin Dashboard</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="/public/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="/public/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["/public/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="/public/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/public/css/plugins.min.css" />
+    <link rel="stylesheet" href="/public/css/kaiadmin.min.css" />
+
+    <!-- CSS Just for demo purpose, don't include it in your project -->
+    <link rel="stylesheet" href="/public/css/demo.css" />
+  </head>
+  <body>
+    <div class="d-flex justify-content-center align-items-center vh-100">
+      <div class="card shadow-lg" style="width: 100%; max-width: 400px;">
+        <div class="card-header text-white text-center">
+          <h4 class="card-title mb-0">Sing Up</h4>
+        </div>
+        <div class="card-body">
+          <!-- Name Input -->
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              placeholder="Enter Full Name"
+            />
+          </div>
+          <!-- Address Input -->
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input
+              type="text"
+              class="form-control"
+              id="address"
+              placeholder="Enter Address"
+            />
+          </div>
+          <!-- Email Input -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="Enter Email"
+            />
+          </div>
+          <!-- Password Input -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              placeholder="Password"
+            />
+          </div>
+          <!-- Forgot Password -->
+          <div class="text-end ">
+            <a href="/admin" class="text-decoration-none">Forgot Password?</a>
+          </div>
+          <button class="btn btn-primary w-100">Sing Up</button>
+        </div>
+        <!-- Submit Button -->
+        <div class="card-footer text-center">
+         
+          <p class="mt-2 mb-0">
+            Do you have an account? <a href="/admin" class="text-primary">Sing In</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+  
+   
+</html>
